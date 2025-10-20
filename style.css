@@ -1,0 +1,103 @@
+/* Cài đặt chung */
+body {
+    font-family: Arial, sans-serif;
+    background-color: #fce4ec; /* Màu nền hồng nhạt */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    margin: 0;
+    text-align: center;
+    overflow: auto;
+}
+
+.container {
+    padding: 20px;
+}
+
+h1 {
+    color: #c2185b; /* Màu hồng đậm */
+}
+
+p {
+    color: #ad1457;
+}
+
+/* Hộp quà */
+.gift-box {
+    position: relative;
+    width: 200px;
+    height: 200px;
+    cursor: pointer;
+    margin: 50px auto;
+}
+
+/* Nắp hộp */
+.lid {
+    width: 220px; /* Rộng hơn thân hộp một chút */
+    height: 60px;
+    background-color: #d81b60; /* Màu nắp */
+    position: absolute;
+    top: 0;
+    left: -10px; /* Căn giữa so với thân */
+    z-index: 2;
+    transition: transform 0.5s ease-in-out;
+}
+
+/* Thân hộp */
+.box {
+    width: 200px;
+    height: 150px;
+    background-color: #f06292; /* Màu thân */
+    position: absolute;
+    top: 50px; /* Nằm dưới nắp */
+    z-index: 1;
+}
+
+/* Dây ruy băng (nơ) */
+.ribbon-vertical {
+    width: 20px;
+    height: 60px;
+    background-color: #f48fb1; /* Màu nơ nhạt hơn */
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    top: 0;
+}
+
+.ribbon-horizontal {
+    width: 220px;
+    height: 20px;
+    background-color: #f48fb1;
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    left: 0;
+}
+
+/* Lời chúc ẩn ban đầu */
+.message {
+    visibility: hidden; /* Ẩn đi */
+    opacity: 0;
+    transform: scale(0.5);
+    transition: all 0.5s ease-in-out;
+    margin-top: 30px;
+    background-color: #fff;
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+}
+
+/* --- Hiệu ứng khi mở --- */
+
+/* Nắp bay lên */
+.gift-box.open .lid {
+    transform: translateY(-150px) rotate(20deg);
+}
+
+/* Lời chúc hiện ra */
+.message.show {
+    visibility: visible;
+    opacity: 1;
+    transform: scale(1);
+}
